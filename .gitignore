@@ -1,0 +1,46 @@
+# Build output
+build/
+out/
+.cmake/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# Qt generated
+*.moc
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+*.qmlc
+*.jsc
+
+# MSVC
+*.user
+*.suo
+*.vcxproj.filters
+.vs/
+x64/
+Debug/
+Release/
+
+# Qt Creator
+*.pro.user
+*.qbs
+*.qbs.user
+CMakeLists.txt.user
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Deployment
+deploy/
+installer/Output/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

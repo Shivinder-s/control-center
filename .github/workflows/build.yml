@@ -1,0 +1,57 @@
+name: Build (Windows — MSVC + Qt6)
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: MSVC 2022 · Qt 6.7 · x64
+    runs-on: windows-latest
+
+    steps:
+      # ── Checkout ─────────────────────────────────────────────────────────────
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ── Install Qt 6.7 ───────────────────────────────────────────────────────
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.7.*'
+          host: 'windows'
+          target: 'desktop'
+          arch: 'win64_msvc2019_64'
+          modules: 'qtcharts qtsvg'
+          cache: true
+
+      # ── Configure (CMake) ─────────────────────────────────────────────────────
+      - name: Configure
+        run: |
+          cmake -B build -S . `
+            -G "Visual Studio 17 2022" -A x64 `
+            -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_SYSTEM_VERSION="10.0.17763.0"
+
+      # ── Build ─────────────────────────────────────────────────────────────────
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      # ── Deploy Qt runtime ─────────────────────────────────────────────────────
+      - name: Deploy Qt runtime
+        run: |
+          windeployqt6 `
+            --qmldir ui/ `
+            --release `
+            --no-translations `
+            build\Release\ControlCenter.exe
+
+      # ── Upload artifact ───────────────────────────────────────────────────────
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ControlCenter-windows-x64
+          path: build\Release\
+          retention-days: 14
