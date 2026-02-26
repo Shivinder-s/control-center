@@ -1,0 +1,12 @@
+# Normalize line endings: store as LF in the repo, checkout as CRLF on Windows
+* text=auto eol=crlf
+
+# Treat explicitly as binary
+*.png binary
+*.ico binary
+*.exe binary
+*.dll binary
+*.lib binary
+*.svg text eol=lf
+*.yml text eol=lf
+*.md  text eol=lf
