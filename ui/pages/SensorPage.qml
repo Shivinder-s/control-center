@@ -73,7 +73,7 @@ Item {
         GroupBox {
             title: "GPU"
             Layout.fillWidth: true
-            Material.foreground: Material.Primary
+            Material.foreground: Material.accent
 
             ColumnLayout {
                 anchors.fill: parent
@@ -100,7 +100,7 @@ Item {
                         text: AppModel.gpuTemp > 0
                               ? AppModel.gpuTemp.toFixed(1) + " °C"
                               : "— °C"
-                        color: AppModel.gpuTemp > 85 ? "orangered" : Material.Primary
+                        color: AppModel.gpuTemp > 85 ? "orangered" : Material.accent
                     }
                 }
                 ProgressBar {

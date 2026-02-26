@@ -61,9 +61,10 @@ qt_add_qml_module(ControlCenter
     VERSION 1.0
     QML_FILES
         ui/main.qml
-        ui/pages/SensorPage.qml
-        ui/pages/MediaPage.qml
-        ui/pages/VolumePage.qml
+        ui/widgets/WidgetCard.qml
+        ui/widgets/SensorWidget.qml
+        ui/widgets/MediaWidget.qml
+        ui/widgets/VolumeWidget.qml
     RESOURCES
         ui/icons/tray.svg
 )
