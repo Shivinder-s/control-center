@@ -22,6 +22,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     QuickControls2
     Network
     Widgets
+    Svg
 )
 
 qt_standard_project_setup()
@@ -95,6 +96,7 @@ target_link_libraries(ControlCenter PRIVATE
     Qt6::QuickControls2
     Qt6::Network
     Qt6::Widgets
+    Qt6::Svg
 
     # Windows system libraries
     pdh.lib          # Performance Data Helper (CPU / RAM counters)

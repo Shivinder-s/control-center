@@ -28,10 +28,12 @@ signals:
     void volumeChanged(float volume, bool muted);
 
 public slots:
-    // These slots are connected from AppModel::requestSetMasterVolume /
-    // requestToggleMasterMute. Invoked cross-thread via QueuedConnection.
+    // Connected from AppModel::requestSetMasterVolume / requestToggleMasterMute
     void onSetMasterVolume(float value);
     void onToggleMasterMute();
+
+    // Invoked from VolumeCallback via QMetaObject::invokeMethod (QueuedConnection)
+    void onExternalVolumeChange(float volume, bool muted);
 
 protected:
     void run() override;

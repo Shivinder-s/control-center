@@ -26,8 +26,8 @@ signals:
     void mediaInfoUpdated(const MediaInfo &info);
 
 public slots:
-    // These slots will be connected from AppModel::requestMediaXxx signals
-    // They are invoked across the thread boundary via QueuedConnection.
+    // Invoked from AppModel request signals via QueuedConnection.
+    // These are dispatched by exec() on the worker thread.
     void onPlay();
     void onPause();
     void onNext();
@@ -37,9 +37,12 @@ public slots:
 protected:
     void run() override;
 
+private slots:
+    void pollSession();
+
 private:
-    // WinRT implementation detail — hidden in .cpp to avoid polluting headers
-    // with WinRT includes (which conflict with Qt headers unless carefully isolated)
+    void updateCurrentSession();
+
     struct Impl;
     Impl *m_impl = nullptr;
 

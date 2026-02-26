@@ -47,7 +47,7 @@ LHM Service Process (SYSTEM, elevated)
 
 ## Stage 0 — Scaffold & Toolchain
 **Target:** Week 1  
-**Status:** 🔵 In Progress
+**Status:** ✅ Complete
 
 **Goal:** Repo compiles, second screen shows a QML window, tray icon appears.
 
@@ -69,33 +69,33 @@ LHM Service Process (SYSTEM, elevated)
 
 ## Stage 1 — MVP: Stats + Media + Master Volume
 **Target:** Weeks 2–4  
-**Status:** ⬜ Not Started
+**Status:** 🔵 In Progress
 
 **Goal:** Fully functional touch dashboard with 3 swipeable pages.
 
 ### 1A — Sensor Backend
-- [ ] LHM service helper: app detects if LHM service is running (`http://localhost:8085/data.json`); shows warning banner in QML if not
-- [ ] `SensorPoller`: `moveToThread()` + `QTimer` (1 000 ms) → parse JSON → emit `sensorDataUpdated(SensorSnapshot)`
-- [ ] PDH counters for CPU utilisation and `GlobalMemoryStatusEx` for RAM as lightweight fallback
-- [ ] `AppModel` QML singleton: `Q_PROPERTY` floats — `cpuLoad`, `cpuTemp`, `gpuLoad`, `gpuTemp`, `ramUsedGb`, `ramTotalGb`
+- [x] LHM service helper: app detects if LHM service is running (`http://localhost:8085/data.json`); shows warning banner in QML if not
+- [x] `SensorPoller`: `moveToThread()` + `QTimer` (1 000 ms) → parse JSON → emit `sensorDataUpdated(SensorSnapshot)`
+- [x] PDH counters for CPU utilisation and `GlobalMemoryStatusEx` for RAM as lightweight fallback
+- [x] `AppModel` QML singleton: `Q_PROPERTY` floats — `cpuLoad`, `cpuTemp`, `gpuLoad`, `gpuTemp`, `ramUsedGb`, `ramTotalGb`
 
 ### 1B — Media Controller
-- [ ] `MediaController` on dedicated thread: `winrt::init_apartment(multi_threaded)`, get `GlobalSystemMediaTransportControlsSessionManager`
-- [ ] Subscribe to `CurrentSessionChanged` + `SessionsChanged` events
-- [ ] `AppModel` properties: `mediaTitle`, `mediaArtist`, `mediaAlbumArt (QUrl)`, `isPlaying`, `mediaDurationMs`, `mediaPositionMs`
-- [ ] Invokable slots: `mediaPlay()`, `mediaPause()`, `mediaNext()`, `mediaPrev()`, `mediaSeek(qint64)`
+- [x] `MediaController` on dedicated thread: `winrt::init_apartment(multi_threaded)`, get `GlobalSystemMediaTransportControlsSessionManager`
+- [x] Subscribe to `CurrentSessionChanged` events
+- [x] `AppModel` properties: `mediaTitle`, `mediaArtist`, `mediaAlbumArt (QUrl)`, `isPlaying`, `mediaDurationMs`, `mediaPositionMs`
+- [x] Invokable slots: `mediaPlay()`, `mediaPause()`, `mediaNext()`, `mediaPrev()`, `mediaSeek(qint64)`
 
 ### 1C — Volume Controller
-- [ ] `VolumeController` on dedicated thread: COM init, `IMMDeviceEnumerator` → `IAudioEndpointVolume`
-- [ ] Register `IAudioEndpointVolumeCallback` → marshal to main thread via `QMetaObject::invokeMethod(Qt::QueuedConnection)`
-- [ ] `AppModel` properties: `masterVolume (float 0–1)`, `masterMuted (bool)`
-- [ ] Invokable: `setMasterVolume(float)`, `toggleMasterMute()`
+- [x] `VolumeController` on dedicated thread: COM init, `IMMDeviceEnumerator` → `IAudioEndpointVolume`
+- [x] Register `IAudioEndpointVolumeCallback` → marshal to main thread via `QMetaObject::invokeMethod(Qt::QueuedConnection)`
+- [x] `AppModel` properties: `masterVolume (float 0–1)`, `masterMuted (bool)`
+- [x] Invokable: `setMasterVolume(float)`, `toggleMasterMute()`
 
 ### 1D — QML Pages
-- [ ] `main.qml`: `ApplicationWindow` → `SwipeView` with 3 pages + `PageIndicator`
-- [ ] `SensorPage.qml`: circular gauges (custom `Shape`/`Canvas`) for CPU/GPU temp + load, RAM bar, animated transitions
-- [ ] `MediaPage.qml`: album art, title/artist, play/pause/skip `RoundButton`s, seek `Slider`
-- [ ] `VolumePage.qml`: large vertical `Slider` for master volume, mute toggle
+- [x] `main.qml`: `ApplicationWindow` → `SwipeView` with 3 pages + `PageIndicator`
+- [x] `SensorPage.qml`: progress-bar gauges for CPU/GPU temp + load, RAM bar, animated transitions
+- [x] `MediaPage.qml`: album art, title/artist, play/pause/skip `RoundButton`s, seek `Slider`
+- [x] `VolumePage.qml`: large vertical `Slider` for master volume, mute toggle
 
 ### Acceptance Criteria
 - Swipe between 3 pages with smooth animation

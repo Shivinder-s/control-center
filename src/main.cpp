@@ -81,6 +81,31 @@ int main(int argc, char *argv[])
                      &appModel,         &AppModel::onVolumeChanged,
                      Qt::QueuedConnection);
 
+    // Wire AppModel command signals → controller command slots (QueuedConnection
+    // so commands are posted to and executed on the respective worker threads)
+    QObject::connect(&appModel, &AppModel::requestMediaPlay,
+                     &mediaController, &MediaController::onPlay,
+                     Qt::QueuedConnection);
+    QObject::connect(&appModel, &AppModel::requestMediaPause,
+                     &mediaController, &MediaController::onPause,
+                     Qt::QueuedConnection);
+    QObject::connect(&appModel, &AppModel::requestMediaNext,
+                     &mediaController, &MediaController::onNext,
+                     Qt::QueuedConnection);
+    QObject::connect(&appModel, &AppModel::requestMediaPrev,
+                     &mediaController, &MediaController::onPrev,
+                     Qt::QueuedConnection);
+    QObject::connect(&appModel, &AppModel::requestMediaSeek,
+                     &mediaController, &MediaController::onSeek,
+                     Qt::QueuedConnection);
+
+    QObject::connect(&appModel, &AppModel::requestSetMasterVolume,
+                     &volumeController, &VolumeController::onSetMasterVolume,
+                     Qt::QueuedConnection);
+    QObject::connect(&appModel, &AppModel::requestToggleMasterMute,
+                     &volumeController, &VolumeController::onToggleMasterMute,
+                     Qt::QueuedConnection);
+
     // Start background threads
     sensorPoller.start();
     mediaController.start();

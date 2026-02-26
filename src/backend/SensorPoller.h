@@ -39,12 +39,13 @@ private slots:
     void poll();
 
 private:
-    // PDH helpers (implemented in SensorPoller.cpp)
+    // PDH helpers
     bool  initPdh();
     float readCpuLoadPdh();
     void  readRam(float &usedGb, float &totalGb);
 
-    // LHM REST helpers
+    // LHM helpers
+    void probeLhm();   // blocking probe at startup
     void fetchLhmData();
     void parseLhmReply(QNetworkReply *reply, SensorSnapshot &snap);
 
